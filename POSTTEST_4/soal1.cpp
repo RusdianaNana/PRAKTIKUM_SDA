@@ -25,10 +25,12 @@ string reverseString(string s) {
     Node* stackTop = nullptr;
     string reversed = "";
 
+    // 1. Push semua karakter
     for (char c : s) {
         push(stackTop, c);
     }
 
+    // 2. Pop semua karakter
     while (stackTop != nullptr) {
         reversed += pop(stackTop);
     }

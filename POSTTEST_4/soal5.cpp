@@ -13,6 +13,7 @@ void exchangeHeadAndTail(Node *&head_ref) {
     Node* head = head_ref;
     Node* tail = head_ref->prev;
 
+    // Jika hanya 2 node
     if (head->next == tail) {
         head_ref = tail;
         return;
@@ -21,15 +22,19 @@ void exchangeHeadAndTail(Node *&head_ref) {
     Node* head_next = head->next;
     Node* tail_prev = tail->prev;
 
+    // Hubungkan tail di depan head_next
     tail->next = head_next;
     head_next->prev = tail;
 
+    // Hubungkan head di belakang tail_prev
     head->prev = tail_prev;
     tail_prev->next = head;
 
+    // Hubungkan head dan tail
     head->next = tail;
     tail->prev = head;
 
+    // Update head_ref ke tail (karena tail jadi head baru)
     head_ref = tail;
 }
 
